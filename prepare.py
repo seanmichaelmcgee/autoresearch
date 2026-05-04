@@ -27,9 +27,9 @@ import torch
 # Constants (fixed, do not modify)
 # ---------------------------------------------------------------------------
 
-MAX_SEQ_LEN = 2048       # context length
+MAX_SEQ_LEN = 1024       # context length (1024 fits 16GB Ada; H100 default was 2048)
 TIME_BUDGET = 300        # training time budget in seconds (5 minutes)
-EVAL_TOKENS = 40 * 524288  # number of tokens for val eval
+EVAL_TOKENS = 10 * 524288  # number of tokens for val eval (scaled down for smaller GPUs)
 
 # ---------------------------------------------------------------------------
 # Configuration
