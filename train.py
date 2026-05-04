@@ -435,7 +435,7 @@ HEAD_DIM = 128          # target head dimension for attention
 WINDOW_PATTERN = "L"    # sliding window pattern: L=full, S=half context (FA3 sliding-window on Ada is unproven; "L" is the safer default)
 
 # Optimization
-TOTAL_BATCH_SIZE = 2**17 # ~131K tokens per optimizer step (down from 2**19 for 16GB)
+TOTAL_BATCH_SIZE = 2**16 # ~65K tokens per optimizer step (down from 2**19 for 16GB; 4 grad-accum steps at B=16, T=1024)
 EMBEDDING_LR = 0.6      # learning rate for token embeddings (Adam)
 UNEMBEDDING_LR = 0.004  # learning rate for lm_head (Adam)
 MATRIX_LR = 0.04        # learning rate for matrix parameters (Muon)
@@ -446,9 +446,9 @@ WARMUP_RATIO = 0.0      # fraction of time budget for LR warmup
 WARMDOWN_RATIO = 0.5    # fraction of time budget for LR warmdown
 FINAL_LR_FRAC = 0.0     # final LR as fraction of initial
 
-# Model size — tuned for RTX 4070 Ti Super (16GB, Ada Lovelace sm_89)
+# Model size — tuned for RTX 4070 Ti Super, ~12GB peak target (16GB card with ~4GB headroom)
 DEPTH = 8               # number of transformer layers
-DEVICE_BATCH_SIZE = 32  # per-device batch size (reduce if OOM, raise if you have headroom)
+DEVICE_BATCH_SIZE = 16  # per-device batch size (16K tokens/fwd at T=1024). After first run, raise toward 24/32 if peak_vram_mb has slack.
 
 # ---------------------------------------------------------------------------
 # Setup: tokenizer, model, optimizer, dataloader
